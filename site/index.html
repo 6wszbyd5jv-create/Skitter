@@ -6,14 +6,30 @@
 <meta name="robots" content="noindex">
 <title>Skitter: War of the Crumbs</title>
 <style>
+/* iPhone browsers: a 100% height page can reach under the toolbars, which cut off the
+   game's bottom buttons. Pin the frame to the part of the screen you can see. */
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #201811; }
-iframe { display: block; width: 100%; height: 100%; border: 0; }
+body { position: fixed; inset: 0; height: 100dvh; }
+iframe { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100dvh; border: 0; }
+@supports not (height: 100dvh) {
+	body, iframe { height: 100%; }
+}
 </style>
 </head>
 <body>
-<iframe title="Skitter: War of the Crumbs" src="./preview-5ec27d6-pr66/index.html" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+<iframe title="Skitter: War of the Crumbs" src="./preview-a6a05a2-pr66/index.html" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+<script>
+// Size the frame to the visible height, which changes as the browser's bars slide in and out.
+const frame = document.querySelector("iframe");
+function fit() {
+	frame.style.height = window.visualViewport.height + "px";
+	window.scrollTo(0, 0);
+}
+if (window.visualViewport) {
+	window.visualViewport.addEventListener("resize", fit);
+	window.addEventListener("orientationchange", () => setTimeout(fit, 300));
+	fit();
+}
+</script>
 </body>
 </html>
-
-
-
